@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Управление товарами (Администратор)</h2>
+
+<div class="card mb-4 shadow-sm">
+  <div class="card-header bg-primary text-white">Добавить новую книгу</div>
+  <div class="card-body">
+    <form method="POST" action="{{ url_for('add_book') }}" class="row g-2">
+      <div class="col-md-4"><input type="text" name="title" class="form-control" placeholder="Название книги" required></div>
+      <div class="col-md-3"><input type="text" name="author" class="form-control" placeholder="Автор" required></div>
+      <div class="col-md-2"><input type="number" step="0.01" name="price" class="form-control" placeholder="Цена (₽)" required></div>
+      <div class="col-md-2"><input type="number" name="stock" class="form-control" placeholder="Остаток" required></div>
+      <div class="col-md-1"><button type="submit" class="btn btn-success w-100">+</button></div>
+    </form>
+  </div>
+</div>
+
+<table class="table table-bordered bg-white shadow-sm">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>Название</th>
+      <th>Автор</th>
+      <th>Цена (₽)</th>
+      <th>Остаток (шт.)</th>
+      <th>Действие</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for book in books %}
+    <tr>
+      <form method="POST" action="{{ url_for('update_book', book_id=book.book_id) }}">
+        <td>{{ book.book_id }}</td>
+        <td><input type="text" name="title" value="{{ book.title }}" class="form-control form-control-sm"></td>
+        <td><input type="text" name="author" value="{{ book.author }}" class="form-control form-control-sm"></td>
+        <td><input type="number" step="0.01" name="price" value="{{ book.price }}" class="form-control form-control-sm"></td>
+        <td><input type="number" name="stock" value="{{ book.stock }}" class="form-control form-control-sm"></td>
+        <td><button type="submit" class="btn btn-sm btn-warning">Обновить</button></td>
+      </form>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
